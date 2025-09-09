@@ -111,37 +111,5 @@ eas build -p android --profile development
 - มีการแยก hook ย่อย `useMediaPermission` เพื่อจัดการ permission media library
 - ป้องกัน React Hook order error โดยวาง early return หลังประกาศ state/effect ทั้งหมด
 
-## 🧪 สคริปต์ใน `package.json`
-| คำสั่ง | อธิบาย |
-|--------|--------|
-| `npm run start` | เปิด Metro + เลือกแพลตฟอร์ม |
-| `npm run android` | เปิดและรันบน Android (ถ้า emulator หรืออุปกรณ์พร้อม) |
-| `npm run ios` | รันบน iOS Simulator (เฉพาะ macOS) |
-| `npm run web` | เปิดเวอร์ชันเว็บ (กล้องบางฟีเจอร์จำกัด) |
 
-## 🧩 ปัญหาที่พบบ่อย (Troubleshooting)
-| อาการ | สาเหตุ | วิธีแก้ |
-|-------|--------|---------|
-| กล้องไม่ขึ้น / จอดำ | ยังไม่ให้สิทธิ์ | ตรวจ dialog / รีสตาร์ทแอป / ให้สิทธิ์ใน Settings |
-| กด Save แล้วไม่บันทึก | Media Library denied | ไปที่ Settings > App Permissions |
-| ไม่เห็นรูปใหม่ใน Gallery ทันที | Cache / จำกัดสิทธิ์ | ปิด/เปิด Modal หรือสร้าง Dev Build |
-| ระดับซูมไม่ตรงจริง | ฮาร์ดแวร์แต่ละรุ่น | ปรับ mapping ค่า `ZOOM_LEVELS` ที่ `App.tsx` |
-
-## 🔄 การปรับแต่งเพิ่มเติม
-- เพิ่มการ Pinch-to-Zoom (Gesture) → ใช้ `react-native-gesture-handler` + อัปเดต state zoom
-- เพิ่ม Video Recording → ใช้ `recordAsync()` (เฉพาะบาง API ของ `expo-camera`)
-- เพิ่มการเลือกจำนวนรูปโหลดใน Gallery (pagination)
-- ใส่การ Crop / Filter ด้วย `expo-image-manipulator`
-
-## 🛡 License
-สามารถใช้โค้ดนี้เป็นฐานในการศึกษา/พัฒนาต่อได้ (ไม่มีการระบุ License เฉพาะในที่นี้ คุณสามารถเพิ่มไฟล์ LICENSE หากต้องการกำหนดเงื่อนไข)
-
-## ✅ สรุป
-โปรเจกต์นี้เหมาะสำหรับผู้ที่ต้องการเรียนรู้:
-- วิธีจัดการสิทธิ์ (Permissions) แบบแยกส่วน
-- การใช้กล้อง + บันทึกไฟล์ในอุปกรณ์ด้วย Expo
-- การจัดองค์ประกอบ UI กล้องแบบกำหนดเอง (Overlay / Controls / Gallery Modal)
-
----
-หากต้องการเพิ่มฟีเจอร์ใหม่ บอกได้เลย 🙌
 
